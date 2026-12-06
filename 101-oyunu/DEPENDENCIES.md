@@ -8,12 +8,13 @@
 | Proje paketleri | `package.json` + `package-lock.json` | Tam sürümle sabit (`^` yok) |
 | npm davranışı | `.npmrc` | `save-exact=true`, `engine-strict=true` |
 | Netlify eklentisi | `package.json` → `@netlify/plugin-nextjs` | Sürümü Netlify değil biz seçiyoruz |
-| Otomatik güncelleme PR'ları | `../.github/dependabot.yml` | Haftalık, pazartesi |
 
 Proje kendi paketlerini `101-oyunu/node_modules` içine kurar; Python'daki `.venv` gerekmez.
 Bilgisayarda ortak olan tek şey Node'un kendisi ve aşağıdaki global komut satırı araçları.
 
 ## Düzenli kontrol
+
+Takip elle yapılır (otomatik güncelleme PR'ı yok). Ayda bir ya da büyük bir değişiklikten önce çalıştır:
 
 ```bash
 npm run deps:check     # güncel olmayan paketler + yüksek/kritik açıklar, birlikte
