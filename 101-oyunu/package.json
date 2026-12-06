@@ -9,7 +9,10 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "deps:check": "node scripts/deps-check.mjs",
+    "deps:outdated": "npm outdated",
+    "deps:audit": "npm audit --audit-level=high"
   },
   "dependencies": {
     "@supabase/ssr": "0.6.1",

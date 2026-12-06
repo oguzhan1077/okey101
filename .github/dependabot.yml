@@ -1,0 +1,26 @@
+# Dependabot: haftalık bağımlılık güncellemesi PR'ları.
+# Güvenlik uyarıları ve güvenlik PR'ları için GitHub'da ayrıca açılmalı:
+#   Settings > Code security > Dependabot alerts + Dependabot security updates
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/101-oyunu"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "09:00"
+      timezone: "Europe/Istanbul"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      # Küçük ve yama güncellemeleri tek PR'da toplanır.
+      # Büyük sürümler (Tailwind 4, ESLint 10, TS 7 vb.) ayrı PR olarak gelir.
+      minor-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      # @types/node, Node sürümüyle (22) aynı ana sürümde kalmalı.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
