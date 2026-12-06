@@ -1,1 +1,5 @@
 .env
+
+# Yerel veri dışa aktarımları ve kişisel dosyalar (repoya girmesin)
+/Supabase Snippet*.csv
+/WhatsApp Image*
